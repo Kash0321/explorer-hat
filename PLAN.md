@@ -6,7 +6,18 @@ y robótica) con Raspberry Pi 3 B+, Pimoroni Explorer HAT Pro y .NET 10, y revis
 
 Leyenda: `[ ]` pendiente · `[x]` hecho · `[~]` en curso
 
-## Estado actual (02/11/2026)
+## Estado actual (11/12/2026)
+- **Sesión del 11/12/2026 (desde otro PC, sin acceso a la Pi ni al clon `C:\work\iot`; solo dotnet/iot; el resto del proyecto queda
+  como estaba el 02/11/2026, ver más abajo).**
+  * **Novedades en dotnet/iot:** #2625 **fusionado** el 18/11 (`63063c96`); #2614 **cerrada** el 12/11; #2615, la arregla pgrawehr
+    (10/12); #2617, pgrawehr preguntó el 10/12 si teníamos propuesta. **Contestado hoy** (tabla de la Fase 6, más abajo). Antes de
+    publicar se leyó `DCMotor.cs` y `DCMotor2PinNoEnable.cs` de `upstream/main` con `gh api` y eso corrigió la firma (sin
+    `shouldDispose`); el asesor encontró un error en el borrador ya aprobado (decía "dos hilos más por motor"; es **uno más**).
+  * **Pendiente en dotnet/iot, en este orden:** (1) leer la respuesta de pgrawehr en la #2617; (2) clonar el fork `Kash0321/iot`
+    en `C:\work\iot` si el equipo no lo tiene (ver `AGENTS.md`) y borrar la rama `explorerhat-io`; (3) PR del motor
+    `DCMotor2PinPwm` con prueba en la Pi; (4) PR del analógico desde una rama nueva con `cherry-pick`; (5) después, pads
+    (PR 4 de la lista de la Fase 6).
+  * **Norma nueva en `AGENTS.md`:** todo texto para publicar se enseña también en castellano, y si hubo demora se piden disculpas.
 - **Sesión del 02/11/2026** (desde el PC; las ruedas giraron solo en la prueba de las ruedas, en el aire y con la confirmación del
   usuario; la Pi estaba apagada al empezar y el usuario la encendió; ya encendida: `main` en `70f4181`, 8 pines en `lo`,
   `get_throttled` = `0x0`, ningún programa del robot en marcha).
@@ -385,11 +396,11 @@ Leyenda: `[ ]` pendiente · `[x]` hecho · `[~]` en curso
   | [PR #2612](https://github.com/dotnet/iot/pull/2612): `Ina219` con signo ("Fixes #1659") | **Fusionado** el 08/10/2026 | Nada. Llegará en la próxima versión de `Iot.Device.Bindings` |
   | [PR #2613](https://github.com/dotnet/iot/pull/2613): `Dispose` de `DCMotor` y `ExplorerHat` | **Fusionado** el 15/10/2026 (`1856d767`) | Nada. Llegará en la próxima versión de `Iot.Device.Bindings` |
   | [PR #2616](https://github.com/dotnet/iot/pull/2616): binding nuevo `Cap1208` (pads táctiles) | **Fusionado** el 18/10/2026 (`5cf07458`, *squash*), tras aprobarlo pgrawehr. Rama `cap1xxx-binding` borrada (local y en el fork) después de comprobar que sus 15 archivos eran iguales a los del commit fusionado | Nada. Desbloquea los pads táctiles en `ExplorerHat` (PR 4) |
-  | [PR #2625](https://github.com/dotnet/iot/pull/2625): entradas y salidas en `ExplorerHat` (rama `explorerhat-io`, `c4119033`) | Abierto el 16/10/2026; revisado el 22/10/2026 (cambios pedidos por pgrawehr y Copilot), respondido con `c4119033` el 25/10/2026 | Que pgrawehr lo revise otra vez (ver el "Estado actual"). De él depende la rama del analógico |
-  | [Incidencia #2614](https://github.com/dotnet/iot/issues/2614): eventos de GPIO con libgpiod v2 | Abierta (`untriaged`) | pgrawehr: la arregla el #2610 |
-  | [Incidencia #2615](https://github.com/dotnet/iot/issues/2615): `QueryComponentInformation` en la Pi 3 | Abierta (`untriaged`), sin respuesta | Solo incidencia |
-  | [Incidencia #2617](https://github.com/dotnet/iot/issues/2617): marcha atrás de `DCMotor2PinNoEnable`; propuesta de motor con PWM en las dos entradas | Abierta (`untriaged`); pgrawehr contestó el 22/10/2026: decidimos nosotros la API | Nada que contestar. Posible PR aparte con el motor de PWM en las dos entradas |
-  | Rama `explorerhat-analog-v2` del fork (`f39ca85c`, encima de `explorerhat-io`): entradas analógicas en `ExplorerHat` | Lista y probada en la Pi, sin PR | Abrir el PR cuando fusionen el #2625 |
+  | [PR #2625](https://github.com/dotnet/iot/pull/2625): entradas y salidas en `ExplorerHat` (rama `explorerhat-io`, `c4119033`) | **Fusionado** el 18/11/2026 (`63063c96`, *squash*) | Nada. Antes, borrar la rama `explorerhat-io` (local y en el fork) tras comprobar que su contenido es igual al del commit fusionado. De él dependía la rama del analógico |
+  | [Incidencia #2614](https://github.com/dotnet/iot/issues/2614): eventos de GPIO con libgpiod v2 | **Cerrada** el 12/11/2026 (la arregló el #2610) | Nada |
+  | [Incidencia #2615](https://github.com/dotnet/iot/issues/2615): `QueryComponentInformation` en la Pi 3 | Abierta; pgrawehr escribió el 10/12/2026 "I'll take care of this one" | Nada: la arregla él |
+  | [Incidencia #2617](https://github.com/dotnet/iot/issues/2617): marcha atrás de `DCMotor2PinNoEnable`; propuesta de motor con PWM en las dos entradas | Abierta; pgrawehr dejó la API a nuestro criterio (22/10/2026) y preguntó el 10/12/2026 si teníamos propuesta. **Contestado el 11/12/2026** ([comentario](https://github.com/dotnet/iot/issues/2617#issuecomment-7629232412), con disculpas por la demora): `DCMotor.Create(PwmChannel forwardChannel, PwmChannel backwardChannel)` (sin `shouldDispose`) en una clase interna nueva `DCMotor2PinPwm`; `Dispose` pone los dos canales a 0 antes de liberarlos; sin variante que frena; `ExplorerHat.Motors` pasa al motor nuevo en un commit aparte del mismo PR | Esperar su respuesta. **PR** (rama nueva desde `upstream/main`, ya sin bloqueo: #2613 está fusionado), con pruebas con un `PwmChannel` falso y **prueba en la Pi con el HAT (lo prometimos)**. Hace falta el clon del fork `C:\work\iot` |
+  | Rama `explorerhat-analog-v2` del fork (`f39ca85c`, encima de `explorerhat-io`): entradas analógicas en `ExplorerHat` | Lista y probada en la Pi, sin PR | El #2625 ya está fusionado: llevarla a una **rama nueva desde `upstream/main`** con `cherry-pick` (método de `AGENTS.md`, sin `rebase`), comprobar con `git diff`, pasar las pruebas y abrir el PR. Hace falta el clon del fork |
   | [PR #2610](https://github.com/dotnet/iot/pull/2610) de pgrawehr: arreglos de libgpiod v2 | **Fusionado** el 22/10/2026 (`efe9e367`). Probado en la Pi el 17/10/2026: arregla la #2614 y tiene dos fallos nuevos, [comentados](https://github.com/dotnet/iot/pull/2610#issuecomment-6232082492); pgrawehr no pidió nada | Nada. Llegará en la próxima versión de `System.Device.Gpio` |
 
   `upstream/main` (25/10/2026, `41086078`): desde el #2616 solo ha cambiado, en nuestras áreas, el #2610 (libgpiod v2). Si los mantenedores comentan, se responde en el PR y los cambios van en commits nuevos (sin *force push*).
