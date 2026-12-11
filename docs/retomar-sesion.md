@@ -23,10 +23,11 @@ Antes de hacer nada más:
      Empieza por su sección "Estado actual".
    - README.md y los scripts de tools/ (cada uno explica su uso al principio).
    - El historial reciente: git log --oneline -30 y los PR fusionados (gh pr list --state merged),
-     sobre todo los #4 a #68, cuyas descripciones resumen cada fase y cada lección.
+     sobre todo los #4 a #71, cuyas descripciones resumen cada fase y cada lección.
    - Lo que tenemos abierto en dotnet/iot (Fase 6): los PR e incidencias de la tabla del "Estado
-     actual" de PLAN.md (el 25/10/2026: PR #2625, que espera la nueva revisión de pgrawehr tras
-     nuestra respuesta, e incidencias #2614, #2615 y #2617; los PR #2610 y #2616 están fusionados), con sus comprobaciones, comentarios y revisiones
+     actual" de PLAN.md (el 11/12/2026: no hay PR nuestros abiertos, porque #2610, #2613, #2616 y #2625 están
+     fusionados; incidencia #2617, contestada el 11/12 y a la espera de pgrawehr; #2615, que la arregla él;
+     #2614, cerrada), con sus comprobaciones, comentarios y revisiones
      nuevos (gh pr checks <n> -R dotnet/iot, gh api repos/dotnet/iot/issues/<n>/comments y, en los
      PR, gh api repos/dotnet/iot/pulls/<n>/reviews y .../pulls/<n>/comments). Si hay
      comentarios, dímelo antes de responder.
@@ -37,9 +38,12 @@ Antes de hacer nada más:
    indica AGENTS.md. Comprueba también que el autor de los commits es el correcto:
    git var GIT_AUTHOR_IDENT
    En el PC, revisa también el clon del fork de dotnet/iot (C:\work\iot, ver AGENTS.md): sus
-   ramas (la del analógico va apilada sobre la del #2625, la de entradas y salidas; el clon
-   debería estar en `explorerhat-io`, en `c4119033` o más si los mantenedores subieron algo), que no
-   haya cambios sin confirmar y lo que ha cambiado en upstream/main.
+   ramas (el #2625 ya está fusionado: `explorerhat-io` hay que borrarla tras comprobar que su contenido
+   es igual al del commit `63063c96`; `explorerhat-analog-v2` pasa a una rama nueva desde `upstream/main`
+   con `cherry-pick`), que no haya cambios sin confirmar y lo que ha cambiado en upstream/main. Si el
+   clon no existe en ese equipo (pasó el 11/12/2026), créalo según AGENTS.md. Pendiente en dotnet/iot,
+   en orden: respuesta de pgrawehr en la #2617; PR del motor `DCMotor2PinPwm` con prueba en la Pi;
+   PR del analógico (ver el "Estado actual" de PLAN.md).
 
 3. Ya en la Pi, sin mover nada, revisa su estado: rama y estado de git en ~/work/explorer-hat
    (que esté en main y al día), vcgencmd get_throttled, pinctrl get 19,20,21,26,4,17,27,5 y que
